@@ -821,7 +821,7 @@
 
           <div class="hero-photo-frame">
             <div class="hero-photo-card">
-              <img class="smart-photo" data-fallback="bouquet" src="1.jpg" alt="Букет з лаванди, бузкової еустоми та евкаліпту" />
+              <img class="smart-photo" data-fallback="bouquet" src="1.jpeg" alt="Букет з лаванди, бузкової еустоми та евкаліпту" />
               <div class="hero-photo-caption">
                 <h3>Колекція «Фіолетовий сутінок»</h3>
                 <p>Прованська лаванда, еустоми, іриси та подарункові бокси з доставкою по Києву.</p>
@@ -1080,8 +1080,12 @@
       document.querySelectorAll("img.smart-photo").forEach((img) => {
         const fbType = img.dataset.fallback;
         const fbSrc = fbType === "box" ? FALLBACK_BOX : FALLBACK_BOUQUET;
+        let triedJpg = false;
         img.addEventListener("error", () => {
-          if (img.src !== fbSrc) {
+          if (!triedJpg && img.src.endsWith(".jpeg")) {
+            triedJpg = true;
+            img.src = img.src.replace(/\.jpeg$/, ".jpg");
+          } else if (img.src !== fbSrc) {
             img.src = fbSrc;
           }
         });
@@ -1093,7 +1097,7 @@
         id: 1,
         category: "bouquets",
         badge: "Хіт продажів",
-        image: "1.jpg",
+        image: "1.jpeg",
         fallback: "bouquet",
         alt: "Букет із лаванди, бузкової еустоми та сріблястого евкаліпту",
         title: "Букет «Лавандовий серпанок»",
@@ -1109,7 +1113,7 @@
         id: 2,
         category: "bouquets",
         badge: "Авторський",
-        image: "2.jpg",
+        image: "2.jpeg",
         fallback: "bouquet",
         alt: "Букет із фіолетових ірисів та бузкових троянд із фіолетовою стрічкою",
         title: "Букет «Фіолетова гармонія»",
@@ -1125,7 +1129,7 @@
         id: 3,
         category: "bouquets",
         badge: "Елегантність",
-        image: "3.jpg",
+        image: "4.jpeg",
         fallback: "bouquet",
         alt: "Букет із фіолетових тюльпанів, бузкової гортензії та лаванди",
         title: "Букет «Сутінкова мрія»",
@@ -1140,7 +1144,7 @@
         id: 4,
         category: "boxes",
         badge: "Подарунковий сет",
-        image: "4.jpg",
+        image: "3.jpeg",
         fallback: "box",
         alt: "Подарунковий лавандово-фіолетовий бокс із квітами, свічкою та шоколадом",
         title: "Бокс «Вечір у Провансі»",
@@ -1155,12 +1159,12 @@
         id: 5,
         category: "boxes",
         badge: "Для особливих подій",
-        image: "4.jpg",
+        image: "5.jpeg",
         fallback: "box",
-        alt: "Подарунковий бокс у фіолетово-лавандових тонах",
+        alt: "Подарунковий бокс Ніжний аметист із бузковими трояндами, лавандою та шоколадом",
         title: "Бокс «Ніжний аметист»",
         desc: "Продуманий подарунковий бокс у глибоких фіолетових тонах для близьких і колег.",
-        flowers: "Бузкові квіти, лаванда, евкаліпт + ароматна свічка, шоколад та листівка.",
+        flowers: "Бузкові троянди, лаванда, евкаліпт + ароматна свічка, шоколад та листівка.",
         variants: [
           { label: "Базовий", price: 2290 },
           { label: "Максимальний", price: 2990 }
@@ -1170,12 +1174,12 @@
         id: 6,
         category: "services",
         badge: "Послуга",
-        image: "2.jpg",
+        image: "6.jpeg",
         fallback: "box",
-        alt: "Оформлення замовлення з фіолетовою стрічкою та квітами",
+        alt: "Дизайнерська лавандова листівка із сургучною печаткою та фіолетовою стрічкою",
         title: "Персональне оформлення та листівка",
         desc: "Додаткова опція, яка робить замовлення персональним і готовим до вручення у Києві.",
-        flowers: "Листівка з вашим текстом, фірмова стрічка та фотозвіт перед відправкою.",
+        flowers: "Листівка з вашим текстом, сургучна печатка, фірмова стрічка та фотозвіт.",
         variants: [
           { label: "Листівка + фотозвіт", price: 250 },
           { label: "VIP-оформлення", price: 450 }
